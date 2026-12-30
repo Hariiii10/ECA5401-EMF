@@ -1,0 +1,40 @@
+PROGRAM CODE:
+
+
+clc;
+clear;
+
+rho = input('Enter the value of rho = ');
+phi = input('Enter the value of phi = ');
+z = input('Enter the value of z = ');
+
+% Cylindrical to Cartesian
+x = rho*cosd(phi);
+y = rho*sind(phi);
+
+disp('Cylindrical to Cartesian Coordinate System (x, y, z) =');
+disp([x, y, z]);
+
+% Cylindrical to Spherical
+r = sqrt(rho^2 + z^2);
+
+if r == 0
+    theta = NaN;
+else
+    theta = acosd(z/r);
+end
+
+disp('Cylindrical to Spherical Coordinate System (r, theta, phi) =');
+disp([r, theta, phi]);
+
+OUTPUT:
+
+Enter the value of rho = 20
+Enter the value of phi = 25
+Enter the value of z = 15
+Cylindrical to Cartesian Coordinate System (x, y, z) =
+   18.1262    8.4524   15.0000
+
+Cylindrical to Spherical Coordinate System (r, theta, phi) =
+   25.0000   53.1301   25.0000
+
